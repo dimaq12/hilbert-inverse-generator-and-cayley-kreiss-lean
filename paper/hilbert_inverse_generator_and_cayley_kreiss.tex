@@ -1,0 +1,360 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Separated constants for the Hilbert space inverse generator problem and Cayley transforms without strong Kreiss bounds},
+  pdfauthor={Dmitry Serikov}
+}
+\emergencystretch=3em
+\allowdisplaybreaks
+\renewcommand{\theenumi}{\roman{enumi}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leannote}[1]{\par\smallskip{\footnotesize\raggedright\noindent\emph{Lean:} #1.\par}\smallskip}
+\title[Inverse generators and Cayley transforms on Hilbert spaces]{Separated constants for the Hilbert space inverse generator problem and Cayley transforms without strong Kreiss bounds}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 47D06; Secondary 47B35, 46B15, 65J08, 68V20}
+\keywords{inverse generator problem, $C_0$-semigroup, Cayley transform, strong Kreiss boundedness, conditional basis, formal proof}
+\begin{document}
+\begin{abstract}
+Lorist, Meyries and Veraar solved the inverse generator problem on Hilbert spaces using $2n\times 2n$ matrices $A_n$ with $\nrm{\ee^{tA_n}}\le(1+C\alpha/(1-\alpha))\ee^{-\omega_nt}$ and $\nrm{\ee^{\pi A_n^{-1}}}\ge n^\alpha/C$, where $C=50$. Their proof gives the first bound with the constant $5\cdot10$ and the second with $2\ee^{\pi}$. We prove the first with the constant $8=2\cdot4$. The factor $2$ comes from the bound $\tan(\pi\abs\theta)$ for the oblique projections $T_n(\theta)\Pi_{n,k}T_n(-\theta)$, which follows from the classical exact norm of the Riesz projection on a power-weighted $L^2$-space; we prove it by a Schur test whose weights are quotients of Gamma values. For semigroups bounded by $(1+\varepsilon)\ee^{-t}$ the exponent in the doubly logarithmic growth of the inverse semigroup becomes $\varepsilon/(\varepsilon+8)$ in place of $\varepsilon/(\varepsilon+50)$. The finite-dimensional theorem and three theorems of Lorist, Meyries and Veraar on infinite-dimensional Hilbert spaces are formalised in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $A$ generate a bounded $C_0$-semigroup on a Hilbert space and have dense range, so that $A$ is injective. The inverse generator problem, which goes back to deLaubenfels \cite{dL88}, asks whether $A^{-1}$ generates a bounded $C_0$-semigroup as well; for its history we refer to \cite{LMV26}. Lorist, Meyries and Veraar \cite{LMV26} answered it in the negative. Of the inequalities in \cite[Theorem~1.1]{LMV26}, we quote two: for $\alpha\in(0,1)$ and $n\ge1$ there are invertible matrices $A_n\in M_{2n}(\C)$ and numbers $\omega_n>0$ with $n\le\log\log\omega_n^{-1}\le 2n$, such that, with $C=50$,
+\begin{equation}\label{eq:lmv}
+\nrm{\ee^{tA_n}}\le\Bigl(1+\frac{C\alpha}{1-\alpha}\Bigr)\ee^{-\omega_nt}\quad(t\ge0),\qquad
+\frac{n^\alpha}{C}\le\nrm{\ee^{\pi A_n^{-1}}}\le n^\alpha .
+\end{equation}
+From it they derive \cite[Theorems~1.2 and~1.4]{LMV26}: failure of the inverse generator property for a bounded strongly stable generator, doubly logarithmic growth of the inverse semigroup for an exponentially stable generator, and failure of strong Kreiss boundedness of Cayley transforms. All qualitative theorems below are due to them. A Lean formalisation of the finite-dimensional statement \eqref{eq:lmv} accompanies their paper \cite{LMM26Lean}.
+
+This note has two purposes. The first is quantitative: we separate the constants in \eqref{eq:lmv} and improve the semigroup constant. Set $y_0=1$ and $y_{k+1}=y_k^2+1$ for $k\ge0$.
+
+\begin{theorem}\label{thm:finite}
+Let $\alpha\in(0,1)$ and $n\ge1$. The matrices $A_n$ of \cite{LMV26} satisfy, with $\omega_n=1/y_{2n+1}$,
+\begin{gather*}
+\nrm{A_n}\le1+\frac{\alpha}{1-\alpha},\qquad
+\nrm{A_n^{-1}}\le\omega_n^{-1/2}\Bigl(1+\frac{2\alpha}{1-\alpha}\Bigr),\\
+\nrm{\ee^{tA_n}}\le\Bigl(1+C_1\frac{\alpha}{1-\alpha}\Bigr)\ee^{-\omega_nt}\quad(t\ge0),\qquad
+C_2^{-1}n^\alpha\le\nrm{\ee^{\pi A_n^{-1}}}\le n^\alpha,
+\end{gather*}
+where $C_1=8$ and $C_2=2\ee^\pi$.
+\end{theorem}
+\leannote{\lean{decoupled_finite_blocks}}
+
+Here $C_1=8=2\cdot4$. The factor $2$ is the constant of Theorem~\ref{thm:multiplier}, and $4$ bounds the variation in Theorem~\ref{thm:variation}; in \cite{LMV26} the corresponding numbers are $5$ and $10$, while $2\ee^\pi$ is the value from their proof of the lower bound. Only $C_1$ enters the exponent in Theorem~\ref{thm:growth}. The factor $2$ depends on Theorem~\ref{thm:prefix}, which follows from the exact norm of the Riesz projection on a power-weighted $L^2$-space due to Verbitskii and Krupnik \cite{VK77} (see Remark~\ref{rem:riesz}); our contribution is an elementary proof that can be formalised.
+
+The second purpose is to give formal proofs of infinite-dimensional theorems from \cite{LMV26}. Theorem~\ref{thm:stable} corresponds to \cite[Theorem~1.2(i)]{LMV26}, Theorem~\ref{thm:growth} to \cite[Theorem~1.2(ii)]{LMV26} (with the improved exponent), and Theorem~\ref{thm:cayley} to a part of \cite[Theorem~1.4(ii)]{LMV26}. Section~\ref{sec:formal} lists what is omitted and what is proved on paper only.
+
+\begin{theorem}\label{thm:stable}
+For every $\varepsilon>0$ there is a bounded injective operator $A$ with dense range on a separable Hilbert space such that $\nrm{\ee^{tA}}\le1+\varepsilon$ for $t\ge0$ and $\ee^{tA}x\to0$ as $t\to\infty$ for all $x$, whereas no $C_0$-semigroup has a generator extending $A^{-1}$.
+\end{theorem}
+\leannote{\lean{strongly_stable_inverse_failure}, \lean{strongly_stable_inverse_failure_eps}}
+
+\begin{theorem}\label{thm:growth}
+For every $\varepsilon>0$ there is a $C_0$-semigroup on a separable Hilbert space with $\nrm{\ee^{tA}}\le(1+\varepsilon)\ee^{-t}$ for $t\ge0$, whose generator $A$ has a bounded inverse satisfying
+\[
+\nrm{\ee^{tA^{-1}}}\ge\frac{\ee^{-\pi}}4\bigl(\log\log(t+\ee^{\ee})\bigr)^{\varepsilon/(\varepsilon+8)}\qquad(t\ge0).
+\]
+\end{theorem}
+\leannote{\lean{doubly_logarithmic_growth}, \lean{doubly_logarithmic_growth_eps}}
+
+In terms of $\varepsilon$, the exponent of \cite{LMV26} is $\varepsilon/(\varepsilon+50)$. The optimal growth is not known \cite[Problem~1.3]{LMV26}. For every exponentially stable $C_0$-semigroup on a Hilbert space one has $\nrm{\ee^{tA^{-1}}}\lesssim\log(\ee+t)$; see Zwart \cite{Zw07b} and Batty, Gomilko and Tomilov \cite{BGT21}. A more direct construction of a counterexample to the inverse generator problem from the same eigenvalues and a conditional basis was given by Zwart \cite{Zw26}.
+
+\begin{theorem}\label{thm:cayley}
+For every $\varepsilon>0$ there is a $C_0$-semigroup on a separable Hilbert space with $\nrm{\ee^{tA}}\le(1+\varepsilon)\ee^{-t}$ for $t\ge0$ such that for every $h>0$ the Cayley transform $\bigl(I+\frac h2A\bigr)\bigl(I-\frac h2A\bigr)^{-1}$ is a bounded operator which is not strongly Kreiss bounded, and in particular not power bounded.
+\end{theorem}
+\leannote{\lean{cayley_strong_kreiss_failure}, \lean{cayley_strong_kreiss_failure_eps}}
+
+As in \cite{LMV26}, the generator in Theorems~\ref{thm:growth} and~\ref{thm:cayley} is unbounded, and one and the same operator $A$ serves in both theorems and for all $h$.
+
+There is some overlap with the earlier library \cite{Ser26} of the author. It contains a formalisation of the basis and of the multiplier estimate of \cite[Proposition~2.1]{LMV26} with the factor $5$ given there; the statement that no $C_0$-semigroup on a Banach space has a generator with the eigenvectors of a conditional Schauder basis and the eigenvalues $-1+\ii y_k$; and an $\ell^2$-direct sum carrying a bounded $C_0$-semigroup for which one diagonal Pad\'e step of each order is not power bounded, which for order one is the Cayley transform with $h=2$. The constant $C_1=8$, Theorem~\ref{thm:stable}, the growth theorem, the exponentially stable semigroup of Theorem~\ref{thm:cayley}, the failure for all $h$ and the failure of strong Kreiss boundedness are not contained in it. Names in typewriter font refer to the declarations of the accompanying Lean library.
+
+\section{Toeplitz powers and prefix projections}
+
+For $\theta\in\R$ let $a_r(\theta)$ be the Taylor coefficients of $(1-x)^{-\theta}$, that is $a_0(\theta)=1$ and $(r+1)a_{r+1}(\theta)=(\theta+r)a_r(\theta)$. Let $T_n(\theta)=\sum_{r<n}a_r(\theta)R_n^r$, where $R_n$ is the lower shift on $\C^n$. Then $T_n(\theta)T_n(\eta)=T_n(\theta+\eta)$ and $T_n(0)=I$.
+
+\begin{lemma}\label{lem:coef}
+\begin{enumerate}
+\item $(r+1)a_{r+1}(\theta)=\theta a_r(1+\theta)$ and $\sum_{r\le m}a_r(\theta)=a_m(1+\theta)$.
+\item $(p+q)\sum_{s=0}^qa_{p+q-s}(\theta)a_s(-\theta)=p\,a_p(\theta)a_q(1-\theta)$ for $p,q\ge0$.
+\item If $0<s<1$ and $p\ge1$ is an integer, then for all $N$
+\[
+\sum_{q<N}\frac{a_q(s)}{p+q}\le\frac{\Gamma(p)\Gamma(1-s)}{\Gamma(p+1-s)} .
+\]
+\item If $\abs\theta<\frac12$, then $\sum_{r\ge1}a_r(\theta)^2\le\dfrac{2\theta^2}{(1+\theta)(1-2\theta)}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) and (ii) follow by induction from the recursion; in (ii) one passes from $(p+1,q)$ to $(p,q+1)$. For (iii) let $F_N(p)$ be the left-hand side. Induction on $N$ gives $(1-s)F_N(1)=1-a_N(s)\le1$ and
+\[
+(p+1-s)F_N(p+1)=pF_N(p)-\frac{Na_N(s)}{p+N}\le pF_N(p),
+\]
+so (iii) follows by induction on $p$ from the functional equation of $\Gamma$. For (iv) put $\kappa=(1-\theta)/2$ and $W_r=r^2a_r(\theta)^2/(r-\kappa)$ for $r\ge1$. A computation gives
+\[
+W_r-W_{r+1}-(1-2\theta)a_r(\theta)^2=\frac{\kappa^2a_r(\theta)^2}{(r-\kappa)(r+1-\kappa)}\ge0,
+\]
+and $W_1=2\theta^2/(1+\theta)$. Summation yields the claim.
+\end{proof}
+\leannote{\lean{coef}, \lean{coef_zero}, \lean{coef_succ}, \lean{coef_pos}, \lean{coef_shift}, \lean{coef_zero_param}, \lean{sum_coef}, \lean{coef_conv}, \lean{coef_conv_range}, \lean{coef_partial_conv}, \lean{coef_eq_Gamma}, \lean{sum_coef_div_le}, \lean{sum_coef_sq_le}}
+
+Let $\Pi_{n,k}$ be the orthogonal projection of $\C^n$ onto the span of the first $k$ unit vectors. In \cite{LMV26} this quantity is bounded by $6\abs\theta/(1-4\theta^2)$.
+
+\begin{theorem}[{cf.\ \cite{VK77,NY03}}]\label{thm:prefix}
+If $\abs\theta<\frac12$ and $1\le k\le n$, then
+\[
+\nrm{T_n(\theta)\Pi_{n,k}T_n(-\theta)-\Pi_{n,k}}\le\tan(\pi\abs\theta).
+\]
+\end{theorem}
+\begin{proof}
+We may assume $\theta\ne0$. Because $T_n(\theta)T_n(-\theta)=I$ and both factors are lower triangular, the matrix vanishes outside the lower-left block, whose entries with row index $k+p$, $p\ge1$, and column index $k-q$, $q\ge0$, are given by Lemma~\ref{lem:coef}(ii) as
+\[
+K(p,q)=\frac{p\,a_p(\theta)a_q(1-\theta)}{p+q};
+\]
+compare \cite{LMV26}. Recall $a_r(s)=\Gamma(r+s)/(\Gamma(s)\Gamma(r+1))$ for $s>0$, so that
+\[
+\abs{p\,a_p(\theta)}=\abs\theta\,a_{p-1}(1+\theta)=\frac{\abs\theta\,\Gamma(p+\theta)}{\Gamma(1+\theta)\Gamma(p)} .
+\]
+We apply the Schur test with the weights
+\[
+u_p=\frac{\Gamma(p-\frac12+\theta)}{\Gamma(p+\theta)},\qquad v_q=\frac{\Gamma(q+\frac12-\theta)}{\Gamma(q+1-\theta)} .
+\]
+Since $a_q(1-\theta)v_q=\frac{\Gamma(\frac12-\theta)}{\Gamma(1-\theta)}a_q(\tfrac12-\theta)$, Lemma~\ref{lem:coef}(iii) with $s=\frac12-\theta$ gives
+\[
+\sum_q\abs{K(p,q)}v_q\le c\,\frac{\Gamma(p+\theta)}{\Gamma(p+\frac12+\theta)},\qquad
+c=\frac{\abs\theta\,\Gamma(\frac12-\theta)\Gamma(\frac12+\theta)}{\Gamma(1+\theta)\Gamma(1-\theta)}=\tan(\pi\abs\theta),
+\]
+the last equality being the reflection formula. By logarithmic convexity $\Gamma(x)^2\le\Gamma(x-\frac12)\Gamma(x+\frac12)$ with $x=p+\theta$, the right-hand side is at most $c\,u_p$. In the same way, Lemma~\ref{lem:coef}(iii) with $s=\frac12+\theta$ gives
+\[
+\sum_p\abs{K(p,q)}u_p\le c\,\frac{\Gamma(q+1-\theta)}{\Gamma(q+\frac32-\theta)}\le c\,v_q .
+\]
+Hence the norm is at most $c$.
+\end{proof}
+\leannote{\lean{l2_norm_le_of_sq}, \lean{schur_test}, \lean{toep}, \lean{toep_apply}, \lean{prefixProj}, \lean{toep_prefix_toep}, \lean{prefixProj_self}, \lean{toep_mul}, \lean{toep_zero}, \lean{prefix_entry}, \lean{Gamma_sq_le}, \lean{gamma_quotient_eq_tan}, \lean{prefix_bound}}
+
+\begin{remark}\label{rem:riesz}
+Let $W(\zeta)=\abs{1-\zeta}^{-2\theta}$ on the unit circle $\mathbb T$, and let $P_+$ be the Riesz projection and $P_-=I-P_+$. Helson and Szeg\H o \cite{HS60} characterised the weights for which $P_+$ is bounded on the weighted space. Verbitskii and Krupnik \cite{VK77} computed the norm of the singular integral operator $P_+-P_-$ for power weights; it follows that
+\begin{equation}\label{eq:riesz}
+\nrm{P_+}_{L^2(W)}=\nrm{P_-}_{L^2(W)}=\frac1{\cos(\pi\theta)}\qquad(\abs\theta<\tfrac12),
+\end{equation}
+as stated in \cite[p.~312]{NY03} (we have not seen \cite{VK77}). Theorem~\ref{thm:prefix} is a consequence of \eqref{eq:riesz}. Indeed, let $\Pi=\Pi_{n,k}$ and $P=T_n(\theta)\Pi T_n(-\theta)$. As $T_n(\theta)$ is lower triangular, $P$ and $\Pi$ are projections with the same kernel, so $P=P\Pi$ and $\Pi P=\Pi$. Hence $P-\Pi=(I-\Pi)P\Pi$ and
+\[
+\nrm P^2=1+\nrm{P-\Pi}^2 .
+\]
+The theorem is therefore equivalent to $\nrm P\le1/\cos(\pi\theta)$. Identify $\C^n$ with the polynomials of degree less than $n$ in $L^2(\mathbb T)$, and let $\tau_m$ denote the truncation of a power series to degree less than $m$. For such a polynomial $f$ put $g=(1-z)^\theta f$. Then $\nrm g_{L^2(W)}=\nrm f_{L^2}$, $\tau_kg=z^kP_-(\bar z^kg)$, and $Pf=\tau_n\bigl[(1-z)^{-\theta}\tau_kg\bigr]$, whence
+\[
+\nrm{Pf}\le\nrm{\tau_kg}_{L^2(W)}\le\nrm{P_-}_{L^2(W)}\nrm f .
+\]
+\end{remark}
+
+\begin{remark}\label{rem:sharp}
+The bound is sharp: the supremum over $k$ and $n$ of the left-hand side equals $\tan(\pi\abs\theta)$. This, too, is contained in \eqref{eq:riesz}, since $\tau_k(z^kg)=z^kP_-g$ for trigonometric polynomials $g$ of degree at most $k$. It can also be seen directly from the matrix entries. By Stirling's formula $R\,K(\lceil Rx\rceil,\lfloor Rs\rfloor)$ converges, locally uniformly in $x,s>0$ as $R\to\infty$, to
+\[
+\frac{\sin(\pi\theta)}{\pi}\,\frac{x^\theta s^{-\theta}}{x+s} .
+\]
+Testing with discretised continuous functions of compact support shows that the supremum is at least the norm on $L^2(0,\infty)$ of the integral operator with this kernel. The kernel has constant sign and is homogeneous of degree $-1$, so this norm is $\frac{\sin(\pi\abs\theta)}{\pi}\int_0^\infty\frac{s^{-\theta-1/2}}{1+s}\,ds=\frac{\sin(\pi\abs\theta)}{\cos(\pi\theta)}$.
+\end{remark}
+
+\section{The multiplier estimate}
+
+Fix $\alpha\in(0,1)$ and put $T=T_n(\alpha/2)$, $T'=T_n(-\alpha/2)=T^{-1}$. As in \cite{LMV26}, where the construction is based on ideas of Ansorena \cite{An23} (see also Garrig\'os and Wojtaszczyk \cite{GW14}), the columns of
+\[
+\frac1{\sqrt2}\begin{pmatrix}T&T\\T'&-T'\end{pmatrix},
+\]
+taken alternately from the two halves, form a basis $(z_k)_{k=1}^{2n}$ of $\C^{2n}$. For $\xi=(\xi_1,\dots,\xi_{2n})$ let $\Delta_\xi$ be the matrix with $\Delta_\xi z_k=\xi_kz_k$. The map $\xi\mapsto\Delta_\xi$ is a unital algebra homomorphism and $\exp(\Delta_\xi)=\Delta_{\exp\xi}$. With $\sigma_j=\frac12(\xi_{2j-1}+\xi_{2j})$ and $\delta_j=\frac12(\xi_{2j-1}-\xi_{2j})$ one finds
+\begin{equation}\label{eq:block}
+\Delta_\xi=\begin{pmatrix}T\diag(\sigma)T'&T\diag(\delta)T\\T'\diag(\delta)T'&T'\diag(\sigma)T\end{pmatrix}.
+\end{equation}
+\leannote{\lean{pos}, \lean{pos_lt}, \lean{basisMat}, \lean{basisInv}, \lean{toep_mul_neg}, \lean{toep_neg_mul}, \lean{basisMat_mul_basisInv}, \lean{basisInv_mul_basisMat}, \lean{blockCalc}, \lean{blockCalc_mul}, \lean{blockCalc_one}, \lean{blockCalc_congr}, \lean{eigProj}, \lean{blockCalc_eq_sum}, \lean{blockCalc_smul}, \lean{blockCalc_add}, \lean{blockCalc_mul_eigProj}, \lean{exp_blockCalc}, \lean{blockCalc_eq_fromBlocks}}
+
+Write $\Var(\xi)=\sum_{k=1}^{2n-1}\abs{\xi_k-\xi_{k+1}}$.
+
+\begin{theorem}\label{thm:multiplier}
+$\displaystyle\nrm{\Delta_\xi}\le\max_k\abs{\xi_k}+\frac{2\alpha}{1-\alpha}\Var(\xi)$.
+\end{theorem}
+\begin{proof}
+Let $\Delta^0_\xi$ be the matrix \eqref{eq:block} with $T$ and $T'$ replaced by $I$. By the parallelogram law $\nrm{\Delta_\xi^0}\le\max_k\abs{\xi_k}$. The diagonal blocks of $\Delta_\xi-\Delta_\xi^0$ are, by summation by parts, combinations of the matrices in Theorem~\ref{thm:prefix} with $\theta=\pm\alpha/2$ and coefficients $\sigma_j-\sigma_{j+1}$. Their norms are at most $\tau V$, where $\tau=\tan(\pi\alpha/2)$ and $V=\sum_{j<n}\abs{\sigma_j-\sigma_{j+1}}$.
+
+The off-diagonal blocks are $\sum_j\delta_j\bigl((T e_j)(T^{\top}e_j)^{\top}-e_je_j^{\top}\bigr)$ and the same expression with $T'$. Here $Te_j=e_j+u$ and $T^\top e_j=e_j+v$ with $u,v\perp e_j$, and by Lemma~\ref{lem:coef}(iv) $\nrm u,\nrm v\le g$ with
+\[
+g^2=\frac{\alpha^2}{(2+\alpha)(1-\alpha)} ;
+\]
+the same bound holds for $T'$. For a vector $x$ with $j$-th coordinate $a$ and remaining part of norm $b$, the image of $x$ under the $j$-th term has square norm at most $s^2+g^2(\abs a+s)^2$ for some $0\le s\le gb$, and this is at most $(g+g^2)^2(\abs a^2+b^2)$. The off-diagonal part of $\Delta_\xi-\Delta^0_\xi$ therefore has norm at most $(g+g^2)D$, where $D=\sum_j\abs{\delta_j}$.
+
+Clearly $V\le\Var(\xi)$ and $2D\le\Var(\xi)$. It remains to see that $\tau+\frac12(g+g^2)\le2\varrho$, where $\varrho=\alpha/(1-\alpha)$. From $\sin x\le x$ and Jordan's inequality, $\tau\le\frac\pi2\varrho$. With $z^2=(1-\alpha)/(2+\alpha)$ one has $g=\varrho z$ and
+\[
+g+g^2=\varrho\Bigl(z+\frac{1-2z^2}3\Bigr)\le\frac{17}{24}\varrho ,
+\]
+and $\frac\pi2+\frac{17}{48}<2$.
+\end{proof}
+\leannote{\lean{norm_mulVec_sq_le}, \lean{norm_fromBlocks_diag_le}, \lean{norm_fromBlocks_anti_le}, \lean{norm_orthonormal_part_le}, \lean{norm_conj_diagonal_sub_le}, \lean{norm_rankOne_sub_le}, \lean{toep_col_sq_le}, \lean{toep_row_sq_le}, \lean{norm_offDiagonal_sub_le}, \lean{variation}, \lean{variation_nonneg}, \lean{sum_half_diff_le}, \lean{sum_mean_diff_le}, \lean{multiplier_constant}, \lean{norm_blockCalc_le}}
+
+\section{The variation estimate}
+
+As in \cite{LMV26} put
+\begin{equation}\label{eq:y}
+y_0=1,\qquad y_{k+1}=y_k^2+1,\qquad \mu_k=-1+\ii y_k,\qquad\lambda_k=\mu_k^{-1}\quad(k\ge1),
+\end{equation}
+so $y_1=2$, $y_2=5$, $y_3=26$. The block $A_n$ is $\Delta_\lambda$ with $\lambda=(\lambda_1,\dots,\lambda_{2n})$, and $A_n^{-1}=\Delta_\mu$. We have $\abs{\mu_k}^2=y_{k+1}$, $\re\lambda_k=-1/y_{k+1}$, and
+\begin{equation}\label{eq:tele}
+\abs{\lambda_k-\lambda_{k+1}}=\frac{y_{k+1}-y_k}{\abs{\mu_k}\abs{\mu_{k+1}}}\le\frac1{y_k}-\frac1{y_{k+1}} .
+\end{equation}
+In particular $\Var(\lambda)\le\frac12$, $\Var(\mu)\le y_{2n}$ and $\abs{\mu_k}\le y_{2n+1}^{1/2}$, which with Theorem~\ref{thm:multiplier} gives the bounds for $\nrm{A_n}$ and $\nrm{A_n^{-1}}$ in Theorem~\ref{thm:finite}. The numbers $\lambda_k$ are the eigenvalues of $A_n$; they satisfy $\re\lambda_k\le-\omega_n$ and $\abs{\lambda_k}\ge\omega_n^{1/2}$. In the library the index $k$ of $\lambda_k$ and $\mu_k$ starts at $0$.
+\leannote{\lean{y}, \lean{y_succ}, \lean{y_pos}, \lean{y_le_succ}, \lean{y_mono}, \lean{two_le_y}, \lean{five_le_y}, \lean{pow_five_mul_le}, \lean{mu}, \lean{ev}, \lean{mu_re}, \lean{mu_im}, \lean{mu_ne_zero}, \lean{ev_mul_mu}, \lean{norm_mu_sq}, \lean{ev_re}, \lean{y_le_norm_mu}, \lean{norm_mu_sub}, \lean{norm_ev_sub_le}, \lean{variation_ev_le}, \lean{norm_ev_le_one}, \lean{variation_mu}, \lean{gen}, \lean{genInv}, \lean{gen_mul_genInv}, \lean{genInv_mul_gen}, \lean{genInv_eq_inv}, \lean{norm_gen_le}, \lean{norm_mu_le_sqrt}, \lean{norm_genInv_le}, \lean{spectrum_blockCalc_subset}, \lean{spectrum_gen_subset}}
+
+\begin{theorem}\label{thm:variation}
+For all $n\ge1$ and $t\ge0$ the sequence $f_k=\ee^{t(\lambda_k+\omega_n)}$, $1\le k\le2n$, satisfies $\abs{f_k}\le1$ and $\Var(f)\le4$.
+\end{theorem}
+\begin{proof}
+Let $r_k=\abs{f_k}=\exp\bigl(-t(y_{k+1}^{-1}-y_{2n+1}^{-1})\bigr)\le1$. We use two bounds. Trivially $\abs{f_k-f_{k+1}}\le r_k+r_{k+1}$. Since the exponential is $1$-Lipschitz on the left half-plane, \eqref{eq:tele} also gives $\abs{f_k-f_{k+1}}\le t(y_k^{-1}-y_{k+1}^{-1})$.
+
+We first show that
+\begin{equation}\label{eq:decay}
+\sum_{k<m}r_k\le\tfrac12\qquad\text{if }1\le m\le2n\text{ and }t\ge y_m .
+\end{equation}
+We have $y_{i+1}\ge5y_i$ for $i\ge2$, and $y_m/y_{2n+1}\le\frac15$ for all $m\le2n$. Hence, for $k=m-1-j\ge1$ with $j\ge0$, $r_k\le\exp(-5^j+\frac15)\le\exp(-\frac45-4j)$, and $\ee^{-4/5}\sum_{j\ge0}\ee^{-4j}<\frac12$.
+
+Suppose now that $t<y_{2n}$. Let $m$ be the largest index with $1\le m$ and $y_m\le t$, and $m=0$ if $t<y_1$. By the second bound the differences with $k\ge m+1$ contribute at most
+\[
+t\Bigl(\frac1{y_{m+1}}-\frac1{y_{2n}}\Bigr)\le x:=t\Bigl(\frac1{y_{m+1}}-\frac1{y_{2n+1}}\Bigr)\in[0,1].
+\]
+If $m=0$, this is all. If $m\ge1$, the remaining differences contribute at most
+\[
+\sum_{k\le m}(r_k+r_{k+1})\le2\sum_{k<m}r_k+2r_m+1\le2+2r_m .
+\]
+Here $r_m=\ee^{-x}$, and $x+2\ee^{-x}\le2$ on $[0,1]$ by convexity. The total is at most $4$.
+
+If $t\ge y_{2n}$, then the whole variation is at most $2\sum_{k<2n}r_k+r_{2n}\le2$.
+\end{proof}
+\leannote{\lean{norm_exp_sub_exp_le}, \lean{shiftedExp}, \lean{modulus}, \lean{norm_shiftedExp}, \lean{gap_nonneg}, \lean{modulus_le_one}, \lean{modulus_pos}, \lean{norm_shiftedExp_sub_le_add}, \lean{norm_shiftedExp_sub_le_lip}, \lean{sum_modulus_le}, \lean{variation_shiftedExp_le}}
+
+Theorems~\ref{thm:multiplier} and~\ref{thm:variation} give the semigroup bound of Theorem~\ref{thm:finite} with $C_1=2\cdot4$.
+\leannote{\lean{exp_smul_blockCalc}, \lean{norm_exp_gen_le}}
+
+\section{The inverse at time \texorpdfstring{$\pi$}{pi}}
+
+Since $y_k$ is even for odd $k$ and odd for even $k$, $\ee^{\pi\mu_k}=(-1)^{k+1}\ee^{-\pi}$, and \eqref{eq:block} gives
+\[
+\ee^{\pi A_n^{-1}}=\ee^{-\pi}\begin{pmatrix}0&T_n(\alpha)\\T_n(-\alpha)&0\end{pmatrix}.
+\]
+
+\begin{proposition}\label{prop:lower}
+$\displaystyle\ee^{-\pi}\Bigl(\frac{n+1}2\Bigr)^\alpha\le\nrm{\ee^{\pi A_n^{-1}}}\le2\ee^{-\pi}n^\alpha$.
+\end{proposition}
+\begin{proof}
+Testing $T_n(\alpha)$ with the constant vector gives
+\[
+\nrm{T_n(\alpha)}\ge\frac1n\sum_{i<n}a_i(1+\alpha)=\frac{a_{n-1}(2+\alpha)}n=\prod_{i=2}^n\Bigl(1+\frac\alpha i\Bigr)\ge\prod_{i=2}^n\Bigl(1+\frac1i\Bigr)^\alpha=\Bigl(\frac{n+1}2\Bigr)^\alpha
+\]
+by Bernoulli's inequality. For the upper bound, $\nrm{T_n(\alpha)}\le\sum_{r<n}a_r(\alpha)=a_{n-1}(1+\alpha)\le2n^\alpha$, again by Bernoulli's inequality, and $\nrm{T_n(-\alpha)}\le\sum_{r<n}\abs{a_r(-\alpha)}\le2$ as in \cite{LMV26}.
+\end{proof}
+\leannote{\lean{exp_pi_mu}, \lean{y_parity}, \lean{exp_pi_genInv}, \lean{coef_growth}, \lean{sum_toep_entries}, \lean{corner_sum_le}, \lean{le_norm_exp_pi_genInv}, \lean{coef_upper}, \lean{norm_toep_le_sum}, \lean{sum_abs_coef_neg_le}, \lean{norm_exp_pi_genInv_le}}
+
+As $(\frac{n+1}2)^\alpha\ge\frac12n^\alpha$ and $2\ee^{-\pi}\le1$, this completes the proof of Theorem~\ref{thm:finite}.
+
+\begin{remark}\label{rem:c2}
+The scalar factor $\ee^{-\pi}$ alone does not suffice: $C_2=\ee^\pi$ is not admissible, because for $n=2$ and $\alpha=\frac9{10}$ one has $\nrm{T_2(\pm\alpha)}\le1.55<2^{9/10}$. Letting $\alpha\to1$, where $\nrm{T_n(1)}=\bigl(2\sin\frac\pi{4n+2}\bigr)^{-1}$ because $(I-R_n)(I-R_n)^\top$ is tridiagonal with eigenvalues $4\sin^2\frac{(2j-1)\pi}{4n+2}$, $1\le j\le n$, and then $n\to\infty$, one sees that every constant $C_2$ valid for all $n$ and $\alpha$ is at least $\frac\pi2\ee^\pi\approx36.3$. Thus $2\ee^\pi\approx46.3$ cannot be improved by more than the factor $\pi/4$.
+\end{remark}
+\leannote{\lean{exp_pi_constant_fails}}
+
+\section{Direct sums}
+
+A family of operators $S(t)$, $t\ge0$, is a $C_0$-semigroup if $S(0)=I$, $S(s+t)=S(s)S(t)$, and all orbits are continuous on $[0,\infty)$; the graph of its generator is the set of pairs $(x,z)$ such that $t\mapsto S(t)x$ has right derivative $z$ at $0$. We use the following elementary facts. If $(x,cx)$ lies in the graph, then $S(t)x=\ee^{ct}x$, because $\ee^{-ct}S(t)x$ has vanishing right derivative. On an $\ell^2$-direct sum, strong convergence of a uniformly bounded family can be tested on the summands. If $FJ=JT$ with bounded operators, then $\ee^FJ=J\ee^T$.
+\leannote{\lean{IsC0Semigroup}, \lean{generatorGraph}, \lean{semigroup_eigenvector}, \lean{semigroup_eigenvector_of_inverse}, \lean{mem_generatorGraph_of_tendsto}, \lean{blockOp}, \lean{blockOp_apply}, \lean{norm_blockOp_le}, \lean{incl}, \lean{incl_eq}, \lean{norm_incl}, \lean{blockOp_incl}, \lean{hasSum_incl}, \lean{tendsto_of_blocks}, \lean{ext_blocks}, \lean{norm_block_le}, \lean{exp_intertwine}, \lean{Fiber}, \lean{fiberOp}, \lean{norm_fiberOp}, \lean{fiberOp_mul}, \lean{fiberOp_one}, \lean{fiberOp_congr}, \lean{fiberProj}, \lean{fiberOp_eq_sum}, \lean{fiberOp_fiberProj}, \lean{sum_fiberProj}, \lean{tendsto_fiberOp}, \lean{tendsto_map_apply}, \lean{exp_smul_fiberOp}, \lean{le_norm_fiberOp_pi}, \lean{exists_large_fiber}, \lean{norm_fiberOp_exp_le}, \lean{bound_pos}}
+
+Throughout, $\alpha=\varepsilon/(\varepsilon+8)$, so that $1+8\alpha/(1-\alpha)=1+\varepsilon$.
+\leannote{\lean{exponent_spec}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stable}]
+Let $A=\bigoplus_{n\ge1}A_n$ on $\bigoplus_{n\ge1}\C^{2n}$. It is bounded, and $\nrm{\ee^{tA}}\le1+\varepsilon$. On each summand $\ee^{tA}$ tends to $0$, hence it does so strongly on the sum. $A$ is injective, and its range contains all finite sums of block vectors. Let $S$ be a $C_0$-semigroup whose generator extends $A^{-1}$. For an eigenvector $z$ of $A_n$ with eigenvalue $\lambda_k$, the pair $(z,\mu_kz)$ lies in the graph of the generator, so $S(t)z=\ee^{t\mu_k}z$. As the eigenvectors span $\C^{2n}$, $S(\pi)$ coincides with $\ee^{\pi A_n^{-1}}$ on the $n$-th summand, and $\nrm{S(\pi)}\ge\ee^{-\pi}(\frac{n+1}2)^\alpha$ for all $n$, which is absurd.
+\end{proof}
+\leannote{\lean{StableSpace}, \lean{norm_fiber_ev_le}, \lean{stable_bound_nonneg}, \lean{stableGen}, \lean{exp_stableGen_incl}, \lean{norm_fiber_exp_le}, \lean{norm_exp_stableGen_le}, \lean{stableGen_strongly_stable}, \lean{fiber_ev_mu}, \lean{fiber_mu_ev}, \lean{stableGen_injective}, \lean{stableGen_denseRange}, \lean{semigroup_on_block}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+As in \cite{LMV26} we use many scalings of each block. For $n\ge1$ and $r\in\Q$ put $q=q(n,r)=\max\{\omega_n^{-1},r\}$ and let $A=\bigoplus_{(n,r)}qA_n$. The blocks of the semigroup satisfy $\nrm{\ee^{tqA_n}}\le(1+\varepsilon)\ee^{-tq\omega_n}\le(1+\varepsilon)\ee^{-t}$. The operator $B=\bigoplus q^{-1}A_n^{-1}$ is bounded, since $\abs{\mu_k}\le\omega_n^{-1}\le q$ and $\Var(\mu)\le q$. The generator is $B^{-1}$: the difference quotients $t^{-1}(\ee^{tA}B-B)$ are bounded by $1+\varepsilon$ and converge to $I$ on each block, so $(Bx,x)$ is in the graph for all $x$; conversely, if $(x,z)$ is in the graph, then $t\mapsto\ee^{tA}Bx=B\ee^{tA}x$ has the right derivatives $x$ and $Bz$ at $0$, so $x=Bz$.
+
+For real $q\ge\omega_n^{-1}$ we have $\nrm{\ee^{tB}}\ge\nrm{\ee^{(t/q)A_n^{-1}}}$ by density of $\Q$ and continuity. Letting $q\to\infty$ we get $\nrm{\ee^{tB}}\ge1$. If $t\ge\pi\omega_n^{-1}$, the choice $q=t/\pi$ gives
+\[
+\nrm{\ee^{tB}}\ge\nrm{\ee^{\pi A_n^{-1}}}\ge\ee^{-\pi}\Bigl(\frac{n+1}2\Bigr)^\alpha .
+\]
+Put $L=\log\log(t+\ee^\ee)$. By induction $4y_{2n+1}+16\le\exp(\ee^{2n})$ for $n\ge1$. If $t<\pi y_3$, then $L\le2$, and $\nrm{\ee^{tB}}\ge1\ge\ee^{-\pi}(L/4)^\alpha$. Otherwise let $n\ge1$ be maximal with $\pi y_{2n+1}\le t$. Then $t+\ee^\ee\le4y_{2n+3}+16$, so $L\le2n+2$, and $\nrm{\ee^{tB}}\ge\ee^{-\pi}(L/4)^\alpha\ge\frac14\ee^{-\pi}L^\alpha$.
+\end{proof}
+\leannote{\lean{y_upper}, \lean{scale}, \lean{y_le_scale}, \lean{scale_pos}, \lean{GrowthSpace}, \lean{hasDerivAt_fiberOp}, \lean{semiEv}, \lean{invEv}, \lean{norm_semi_le_exp}, \lean{norm_semi_le}, \lean{norm_invEv_le}, \lean{inv_bound_nonneg}, \lean{growthSemi}, \lean{growthInv}, \lean{norm_growthSemi_le}, \lean{continuous_semiEv}, \lean{growthSemi_isC0Semigroup}, \lean{invEv_mul}, \lean{block_orbit_hasDerivAt}, \lean{growthInv_mem_graph}, \lean{growthInv_comm}, \lean{generatorGraph_growthSemi}, \lean{exp_growthInv_incl}, \lean{norm_scaled_block_le}, \lean{exp_exp_one_le}, \lean{nat_le_y}, \lean{loglog_le}, \lean{loglog_nonneg}, \lean{one_le_norm_exp_growthInv}, \lean{inverse_semigroup_growth}}
+
+\section{Cayley transforms}
+
+A bounded operator $C$ is \emph{power bounded} if $\sup_m\nrm{C^m}<\infty$, \emph{strongly Kreiss bounded} if for some $K$
+\[
+\nrm{(z-C)^{-m}}\le\frac K{(\abs z-1)^m}\qquad(\abs z>1,\ m\ge0),
+\]
+and \emph{Kreiss bounded} if this holds for $m=1$. These properties become weaker in this order. For the first implication one uses the norm $p(x)=\sup_k\nrm{C^kx}$: from $zu-Cu=x$ one gets $\abs z\,p(u)\le p(x)+p(u)$, so $p((z-C)^{-m}x)\le p(x)(\abs z-1)^{-m}$. The Cayley transform of $A$ with step $h$ is the operator $C$ with $C(x-\frac h2Ax)=x+\frac h2Ax$ on the domain of $A$; it is unique and everywhere defined if $I-\frac h2A$ is onto.
+\leannote{\lean{IsPowerBounded}, \lean{IsStronglyKreissBounded}, \lean{IsKreissBounded}, \lean{IsStronglyKreissBounded.isKreissBounded}, \lean{IsPowerBounded.isStronglyKreissBounded}, \lean{IsCayleyTransform}, \lean{IsCayleyTransform.unique}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cayley}]
+Let $A$ be the generator from the proof of Theorem~\ref{thm:growth} and $h>0$. On the block with scaling factor $q$, and with $\kappa=hq/2$, the Cayley transform has the eigenvalues $c_k=(\mu_k+\kappa)/(\mu_k-\kappa)$. Here $\abs{c_k}\le1$, and
+\[
+\abs{c_k-c_{k+1}}=\frac{2\kappa(y_{k+1}-y_k)}{\abs{\mu_k-\kappa}\abs{\mu_{k+1}-\kappa}}\le4\kappa\Bigl(\frac1{1+\kappa+y_k}-\frac1{1+\kappa+y_{k+1}}\Bigr),
+\]
+because $2\abs{\mu_k-\kappa}^2\ge(1+\kappa+y_k)^2$. The variation is therefore at most $4$, the block operators are uniformly bounded, and their direct sum $C$ is the Cayley transform.
+
+Suppose that $C$ is strongly Kreiss bounded with constant $K$. We use $z=-3$, as in \cite{LMV26}. On the block with factor $q$ the operator $(-2)(-3-C)^{-1}$ has the eigenvalues
+\[
+\frac2{3+c_k}=1+\frac{2\mu_k}{hq-4\mu_k} .
+\]
+Fix $n$, and for $N\in\N$ let $q_N=\lceil2N/(\pi h)\rceil$, which is an admissible scaling factor for the $n$-th block if $N$ is large. Then $N\cdot2\mu_k/(hq_N-4\mu_k)\to\pi\mu_k$, so the $N$-th powers of these eigenvalues converge to $\ee^{\pi\mu_k}$. The $N$-th powers of the block operators have norm at most $2^N\nrm{(-3-C)^{-N}}\le K$, whence $\nrm{\ee^{\pi A_n^{-1}}}\le K$ for every $n$, contradicting Proposition~\ref{prop:lower}.
+\end{proof}
+\leannote{\lean{cayEv}, \lean{mu_sub_ne_zero}, \lean{norm_cayEv_le}, \lean{norm_cayEv_sub_le}, \lean{norm_fiberOp_cayEv_le}, \lean{half_scale_pos}, \lean{growthCayley}, \lean{fiberOp_add_const}, \lean{cayEv_relation}, \lean{growthCayley_isCayleyTransform}, \lean{three_add_cayEv_ne_zero}, \lean{resolvent_pow_incl}, \lean{tendsto_resolvent_symbol}, \lean{growthCayley_not_stronglyKreiss}}
+
+\section{The formalisation}\label{sec:formal}
+
+The library is written for Lean~4.36.0 and Mathlib~4.36.0. The theorems, propositions and lemmas of this note are proved there without additional axioms or hypotheses, up to the items listed below. Theorem~\ref{thm:prefix} is proved by the Schur test, not through \eqref{eq:riesz}. The Hilbert spaces are the concrete $\ell^2$-direct sums described above. Unbounded generators are represented by their graphs. The following is quoted, or proved on paper only:
+\begin{enumerate}
+\item the classical formula \eqref{eq:riesz}, its relation to Theorem~\ref{thm:prefix} in Remark~\ref{rem:riesz}, and the sharpness statement in Remark~\ref{rem:sharp};
+\item the lower bound $\frac\pi2\ee^\pi$ for admissible constants $C_2$ in Remark~\ref{rem:c2}; the failure of $C_2=\ee^\pi$ is formalised;
+\item the separability of the two direct sums, which are countable sums of finite-dimensional spaces;
+\item the relation $n\le\log\log\omega_n^{-1}\le2n$ quoted from \cite{LMV26}; only the bound $4y_{2n+1}+16\le\exp(\ee^{2n})$ is used and formalised.
+\end{enumerate}
+The following results of \cite{LMV26} are not treated here: the uniform Kreiss bound for the Cayley transforms and the quantitative lower bound for the norms of their powers in Theorem~1.4(ii), the matrices of Theorem~1.4(i), Corollary~1.5 on the Crank--Nicolson scheme, and Theorem~1.6 on strongly Kreiss bounded matrices. The spectral inclusion for $A_n^{-1}$ in Theorem~1.1 is not stated separately.
+
+The library imports neither \cite{LMM26Lean} nor \cite{Ser26}. The coefficient identities, the Toeplitz matrices and the Schur test are adapted from \cite{Ser26}; the proofs of Theorems~\ref{thm:prefix}, \ref{thm:multiplier} and~\ref{thm:variation} are new. Mathlib~4.36.0 does not contain $C_0$-semigroups; Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa384}, 22 December 2026) develops strongly continuous semigroups (\nolinkurl{Analysis/Semigroups/}), power-boundedness, Kreiss bounds and a Schur test, where our \lean{generatorGraph} corresponds to the graph of \nolinkurl{generator}; strong Kreiss boundedness and the inverse generator theorems do not appear there. The estimates were also checked numerically on finite samples; we do not know the best value of $C_1$ (on the samples of the script the quantity $(\nrm{\ee^{t(A_n+\omega_n)}}-1)(1-\alpha)/\alpha$ stays below $0.6$, and the convergence of the prefix norms to $\tan(\pi\abs\theta)$ is slow).
+
+\begin{thebibliography}{99}
+\bibitem{An23} J.~L.~Ansorena, \emph{Fourier coefficients of functions in power-weighted $L_2$-spaces and conditionality constants of bases in Banach spaces}, Proc. Roy. Soc. Edinburgh Sect.~A \textbf{153} (2023), no.~3, 784--810.
+\bibitem{BGT21} C.~J.~K.~Batty, A.~Gomilko, and Yu.~Tomilov, \emph{A Besov algebra calculus for generators of operator semigroups and related norm-estimates}, Math. Ann. \textbf{379} (2021), no.~1--2, 23--93.
+\bibitem{dL88} R.~deLaubenfels, \emph{Inverses of generators}, Proc. Amer. Math. Soc. \textbf{104} (1988), no.~2, 443--448.
+\bibitem{GW14} G.~Garrig\'os and P.~Wojtaszczyk, \emph{Conditional quasi-greedy bases in Hilbert and Banach spaces}, Indiana Univ. Math. J. \textbf{63} (2014), no.~4, 1017--1036.
+\bibitem{HS60} H.~Helson and G.~Szeg\H o, \emph{A problem in prediction theory}, Ann. Mat. Pura Appl. (4) \textbf{51} (1960), 107--138.
+\bibitem{LMV26} E.~Lorist, M.~Meyries, and M.~Veraar, \emph{A solution to the inverse generator problem and related questions}, preprint, arXiv:2608.06272v3, 2026.
+\bibitem{LMM26Lean} E.~Lorist, M.~Meyries, and M.~Veraar, \emph{Lean 4 formalization of Theorem 1.1 of ``A solution to the inverse generator problem and related questions''}, GitHub repository, \url{https://github.com/zoowirt/inverse-generator-lean}, tag \texttt{release\_v1} (commit \texttt{f4e6d5a}), 2026.
+\bibitem{NY03} T.~Nakazi and T.~Yamamoto, \emph{Norms of some singular integral operators on weighted $L^2$ spaces}, J. Operator Theory \textbf{50} (2003), no.~2, 311--330.
+\bibitem{Ser26} D.~Serikov, \emph{Instability of diagonal Pad\'e approximants of bounded semigroups and non-generation on conditional Schauder bases}, version 1.0.3, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25236980}{doi:10.5281/zenodo.25236980}.
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa384}, 22 December 2026.
+\bibitem{VK77} I.~\`E.~Verbitski\u\i{} and N.~Ya.~Krupnik, \emph{Exact constants in theorems of K.~I.~Babenko and B.~V.~Khvedelidze on the boundedness of singular integral operator}, Soobshch. Akad. Nauk Gruzin. SSR \textbf{85} (1977), no.~1, 21--24 (Russian).
+\bibitem{Zw07b} H.~Zwart, \emph{Growth estimates for $\exp(A^{-1}t)$ on a Hilbert space}, Semigroup Forum \textbf{74} (2007), no.~3, 487--494.
+\bibitem{Zw26} H.~Zwart, \emph{A note on a recent result by Lorist, Meyries, and Veraar, or the counterexample which I missed}, preprint, arXiv:2611.25759, 2026.
+\end{thebibliography}
+\end{document}

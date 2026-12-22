@@ -1,0 +1,114 @@
+{
+  "all_pass": true,
+  "checks": {
+    "prefix_tan_bound": {
+      "pass": true,
+      "max_ratio": 0.712194151681227,
+      "ratio_by_alpha": {
+        "0.02": 0.712194151681227,
+        "0.1": 0.7086803977057968,
+        "0.25": 0.6887464549905467,
+        "0.5": 0.6131294437319255,
+        "0.75": 0.4317076010479168,
+        "0.9": 0.21966901692923138,
+        "0.98": 0.050653605913641334
+      }
+    },
+    "tail_energy_bound": {
+      "pass": true,
+      "max_ratio": 0.9000019208746068
+    },
+    "multiplier_factor": {
+      "pass": true,
+      "largest_effective_factor": 0.17335724133096786,
+      "bound": 2
+    },
+    "variation_factor": {
+      "pass": true,
+      "largest_on_grid": 3.094505411585531,
+      "at": {
+        "n": 6,
+        "time": "c=3, m=10, j=6"
+      },
+      "by_n": {
+        "1": 1.1189339123808304,
+        "2": 2.8411107151445547,
+        "3": 3.094127787069953,
+        "4": 3.0941343477591787,
+        "5": 3.094442312648037,
+        "6": 3.094505411585531,
+        "7": 3.094505411585531
+      },
+      "bound": 4,
+      "times_per_n": {
+        "1": 1825,
+        "2": 2241,
+        "3": 2657,
+        "4": 3073,
+        "5": 3489,
+        "6": 3905,
+        "7": 4321
+      }
+    },
+    "effective_C1_on_grid": {
+      "pass": true,
+      "by_n": {
+        "1": 1.0880185641326534e-14,
+        "2": 0.06402644571145899,
+        "3": 0.4471386926957428,
+        "4": 0.503524951771656,
+        "5": 0.5530987934038585,
+        "6": 0.5773170679294957,
+        "7": 0.5905239819566508
+      },
+      "bound": 8,
+      "note": "maximum over a finite grid of times, not a supremum over t >= 0"
+    },
+    "exp_pi_inverse_identity": {
+      "pass": true,
+      "max_error": 1.267547884915166e-14
+    },
+    "block_growth": {
+      "pass": true,
+      "min_lower_ratio": 1.0,
+      "max_upper_ratio": 1.0,
+      "smallest_C2_on_samples": 36.304279731851274,
+      "two_exp_pi": 46.281385265558534,
+      "exp_pi": 23.140692632779267
+    },
+    "C2_equal_exp_pi_fails": {
+      "pass": true,
+      "n": 2,
+      "alpha": 0.9,
+      "norm_T": 1.5465856099730655,
+      "n_pow_alpha": 1.8660659830736148
+    },
+    "loglog_between_times": {
+      "pass": true,
+      "values": {
+        "1": 1.5660066297600124,
+        "2": 2.6687303982878534,
+        "3": 3.9801987775867813,
+        "4": 5.346878028211086,
+        "5": 6.728207898916971,
+        "6": 8.113257276888238,
+        "7": 9.499240149885274
+      }
+    },
+    "growth_all_times": {
+      "pass": true,
+      "smallest_admissible_constant": 0.016762656327580734,
+      "proved_constant": 0.010803479565943064
+    },
+    "strong_kreiss_limit": {
+      "pass": true,
+      "max_relative_error": 2.5784219737740286e-06
+    },
+    "bounded_generator_cayley_powers_stay_bounded": {
+      "pass": true,
+      "largest_normalised_norm": 1.370169367346673,
+      "range": "n <= 5, m <= 1e14, h in {0.1, 1, 5, 50}",
+      "note": "observation on these samples only"
+    }
+  }
+}

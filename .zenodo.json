@@ -1,0 +1,18 @@
+{
+  "title": "Separated constants for the Hilbert space inverse generator problem and Cayley transforms without strong Kreiss bounds",
+  "description": "<p>Paper and Lean 4 formalisation. For the matrix blocks of Lorist, Meyries and Veraar (arXiv:2608.06272v3) the semigroup bound is proved with the constant 8 instead of 50; the lower bound for the inverse semigroup is kept with the constant 2e^&pi; from their proof. The prefix estimate with the constant tan(&pi;|&theta;|) used on the way follows from the classical exact norm of the Riesz projection on a power-weighted L<sup>2</sup>-space (Verbitskii and Krupnik 1977; see Nakazi and Yamamoto, J. Operator Theory 50 (2003), no. 2, and Helson and Szeg&#337; 1960). An elementary Schur-test proof is given and formalised. Three infinite-dimensional theorems of Lorist, Meyries and Veraar on Hilbert spaces are formalised in Lean 4 with Mathlib: a bounded strongly stable generator whose inverse generates no C0-semigroup, doubly logarithmic growth of the inverse semigroup for an exponentially stable generator, and the failure of strong Kreiss boundedness for all Cayley transforms of one generator.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [{"name": "Serikov, Dmitry"}],
+  "license": "Apache-2.0",
+  "keywords": ["inverse generator problem", "C0-semigroup", "Cayley transform", "strong Kreiss boundedness", "Hilbert space", "Lean 4", "Mathlib"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2608.06272", "relation": "references", "resource_type": "publication-preprint"},
+    {"identifier": "arXiv:2611.25759", "relation": "references", "resource_type": "publication-preprint"},
+    {"identifier": "https://github.com/zoowirt/inverse-generator-lean", "relation": "references", "resource_type": "software"},
+    {"identifier": "https://github.com/TauCetiProject/TauCeti", "relation": "references", "resource_type": "software"},
+    {"identifier": "10.5281/zenodo.25236980", "relation": "references", "resource_type": "publication-preprint"},
+    {"identifier": "10.1007/bf02410947", "relation": "references", "resource_type": "publication-article"}
+  ]
+}
